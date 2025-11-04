@@ -1,0 +1,29 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventario de Tambores</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-container">
+      <div class="logo"><span>Inventario Tambores</span></div>
+      <button id="theme-toggle" class="btn-theme" title="Cambiar tema"><i class="fas fa-moon"></i></button>
+      <a href="editar.html" class="btn-edit">Editar Cantidades</a>
+    </div>
+  </header>
+  <div class="main-container">
+    <section class="card">
+      <h2>Tambores Disponibles</h2>
+      <div id="productos-grid" class="productos-grid"></div>
+    </section>
+  </div>
+  <button class="back-to-top" id="back-to-top"><i class="fas fa-arrow-up"></i></button>
+  <script src="script.js"></script>
+</body>
+</html>
