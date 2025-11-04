@@ -32,7 +32,7 @@ const PRODUCTOS_INICIALES = [
   { id: 30, nombre: "RC657638P", cantidad: 0 }
 ];
 
-const STORAGE_KEY = 'inventario_tambores_v2'; // Clave única para evitar conflictos
+const STORAGE_KEY = 'inventario_tambores_v2';
 
 class Inventario {
   static cargar() {
@@ -75,12 +75,57 @@ class Inventario {
   }
 }
 
-// === Resto del código (sin cambios funcionales) ===
+// === BÚSQUEDA EN TIEMPO REAL ===
+let productosFiltrados = [];
+
+function filtrarProductos(termino) {
+  const term = termino.trim().toLowerCase();
+  if (!term) {
+    productosFiltrados = Inventario.cargar();
+  } else {
+    productosFiltrados = Inventario.cargar().filter(p =>
+      p.nombre.toLowerCase().includes(term)
+    );
+  }
+  renderizarVistaActual();
+}
+
+function inicializarBusqueda() {
+  const searchInput = document.getElementById('search-input');
+  if (!searchInput) return;
+
+  searchInput.addEventListener('input', (e) => {
+    filtrarProductos(e.target.value);
+  });
+
+  // Limpiar al cargar
+  searchInput.value = '';
+  productosFiltrados = Inventario.cargar();
+}
+
+// === RENDERIZADO CON BÚSQUEDA ===
+function renderizarVistaActual() {
+  if (document.getElementById('productos-grid')) {
+    renderizarProductosVer();
+  } else if (document.getElementById('edit-grid')) {
+    renderizarEdicion();
+  }
+}
+
 function renderizarProductosVer() {
   const grid = document.getElementById('productos-grid');
   if (!grid) return;
-  const productos = Inventario.cargar();
   grid.innerHTML = '';
+
+  const productos = document.getElementById('search-input')?.value 
+    ? productosFiltrados 
+    : Inventario.cargar();
+
+  if (productos.length === 0) {
+    grid.innerHTML = '<div class="no-results">No se encontraron tambores</div>';
+    return;
+  }
+
   productos.forEach(p => {
     const div = document.createElement('div');
     div.className = 'producto-card';
@@ -97,8 +142,17 @@ function renderizarProductosVer() {
 function renderizarEdicion() {
   const grid = document.getElementById('edit-grid');
   if (!grid) return;
-  const productos = Inventario.cargar();
   grid.innerHTML = '';
+
+  const productos = document.getElementById('search-input')?.value 
+    ? productosFiltrados 
+    : Inventario.cargar();
+
+  if (productos.length === 0) {
+    grid.innerHTML = '<div class="no-results">No se encontraron tambores</div>';
+    return;
+  }
+
   productos.forEach(p => {
     const div = document.createElement('div');
     div.className = 'edit-card';
@@ -124,13 +178,17 @@ function renderizarEdicion() {
     aplicarStockClass(p.cantidad, div.querySelector('.edit-cantidad'));
   });
 
-  grid.addEventListener('click', handleEditClick);
-  grid.addEventListener('input', handleInputChange);
+  // Re-asignar event listeners después de renderizar
+  const editGrid = document.getElementById('edit-grid');
+  if (editGrid) {
+    editGrid.removeEventListener('click', handleEditClick);
+    editGrid.removeEventListener('input', handleInputChange);
+    editGrid.addEventListener('click', handleEditClick);
+    editGrid.addEventListener('input', handleInputChange);
+  }
 }
 
-// ... (mantener todas las funciones: handleEditClick, handleInputChange, etc.)
-// (Se incluyen completas al final del archivo)
-
+// === EVENT HANDLERS ===
 function handleEditClick(e) {
   const btn = e.target;
   const card = btn.closest('.edit-card');
@@ -194,14 +252,17 @@ function actualizarCantidadVisual(card, nuevaCant) {
 }
 
 function refrescarVistaActual() {
-  if (document.getElementById('productos-grid')) renderizarProductosVer();
-  else if (document.getElementById('edit-grid')) renderizarEdicion();
+  renderizarVistaActual();
 }
 
 function mostrarNotificacion(mensaje) {
   const notif = document.createElement('div');
   notif.textContent = mensaje;
-  notif.style.cssText = `position:fixed;top:20px;right:20px;background:#28a745;color:white;padding:12px 20px;border-radius:6px;z-index:1000;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,0.15);transition:opacity .3s;`;
+  notif.style.cssText = `
+    position: fixed; top: 20px; right: 20px; background: #28a745; color: white;
+    padding: 12px 20px; border-radius: 6px; z-index: 1000; font-size: 14px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15); transition: opacity 0.3s ease;
+  `;
   document.body.appendChild(notif);
   setTimeout(() => notif.style.opacity = '0', 2000);
   setTimeout(() => notif.remove(), 2500);
@@ -247,9 +308,10 @@ function actualizarIconoTema(isLight) {
   if (icon) icon.className = isLight ? 'fas fa-sun' : 'fas fa-moon';
 }
 
+// === INICIALIZACIÓN ===
 document.addEventListener('DOMContentLoaded', () => {
   inicializarTema();
   configurarVolverArriba();
-  if (document.getElementById('productos-grid')) renderizarProductosVer();
-  if (document.getElementById('edit-grid')) renderizarEdicion();
+  inicializarBusqueda();
+  renderizarVistaActual();
 });

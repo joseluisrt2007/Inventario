@@ -1,4 +1,4 @@
-/* === OPTIMIZADO PARA CELULAR === */
+/* === INVENTARIO DE TAMBORES - VERSIÓN MÓVIL COMPLETA === */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
@@ -127,6 +127,61 @@ h2 {
 }
 body.light h2 { color: #1e40af; }
 
+/* === BARRA DE BÚSQUEDA - MÓVIL OPTIMIZADA === */
+.search-container {
+  position: relative;
+  margin: 1rem 0 1.5rem;
+  max-width: 100%;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.9rem 1rem 0.9rem 3rem;
+  font-size: 1.1rem;
+  font-family: 'Inter', sans-serif;
+  background: #0f172a;
+  border: 2px solid #334155;
+  border-radius: 14px;
+  color: #e2e8f0;
+  outline: none;
+  transition: all 0.3s ease;
+  min-height: 56px;
+}
+body.light .search-input {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #1e293b;
+}
+
+.search-input::placeholder {
+  color: #94a3b8;
+}
+body.light .search-input::placeholder {
+  color: #64748b;
+}
+
+.search-input:focus {
+  border-color: #f97316;
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.2);
+}
+body.light .search-input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.search-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  font-size: 1.2rem;
+  pointer-events: none;
+}
+body.light .search-icon {
+  color: #64748b;
+}
+
 /* === GRID VER - MÓVIL OPTIMIZADO === */
 .productos-grid {
   display: grid;
@@ -212,13 +267,13 @@ body.light .edit-card {
 }
 body.light .nombre-fijo { color: #1e293b; }
 
-/* === CONTROLES MÓVIL - TAMAÑO IDEAL PARA DEDOS === */
 .cantidad-actual {
   margin: 0.75rem 0;
   font-size: 0.9rem;
   text-align: center;
 }
 
+/* === CONTROLES MÓVIL - TAMAÑO IDEAL PARA DEDOS === */
 .modificar-control {
   display: flex;
   flex-direction: column;
@@ -351,6 +406,18 @@ body.light .back-to-top { background: #3b82f6; }
   transform: scale(0.95); 
 }
 
+/* === OCULTAR RESULTADOS SIN COINCIDENCIAS === */
+.no-results {
+  text-align: center;
+  padding: 2rem;
+  color: #94a3b8;
+  font-size: 1rem;
+  font-style: italic;
+}
+body.light .no-results {
+  color: #64748b;
+}
+
 /* === RESPONSIVE MÓVIL PRIORITARIO === */
 @media (max-width: 768px) {
   .productos-grid,
@@ -381,6 +448,12 @@ body.light .back-to-top { background: #3b82f6; }
   h2 {
     font-size: 1.3rem;
     margin-bottom: 1.25rem;
+  }
+  
+  .search-input {
+    font-size: 1rem;
+    padding: 0.85rem 1rem 0.85rem 2.8rem;
+    min-height: 52px;
   }
 }
 
@@ -415,6 +488,12 @@ body.light .back-to-top { background: #3b82f6; }
     width: 72px;
     font-size: 1.3rem;
   }
+  
+  .search-input {
+    font-size: 0.95rem;
+    padding: 0.8rem 0.9rem 0.8rem 2.5rem;
+    min-height: 48px;
+  }
 }
 
 /* === ESCRITORIO (SECUNDARIO) === */
@@ -433,22 +512,29 @@ body.light .back-to-top { background: #3b82f6; }
   }
 }
 
-/* === TOOLTIP SIMPLIFICADO === */
-.nombre[title]:hover::after,
-.nombre-fijo[title]:hover::after {
-  content: attr(title);
-  position: fixed;
-  bottom: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  background: #1e293b;
-  color: white;
-  padding: 0.5rem 0.75rem;
-  border-radius: 8px;
-  font-size: 0.8rem;
-  white-space: nowrap;
-  z-index: 100;
-  margin-bottom: 0.5rem;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-  max-width: 90vw;
+/* === TOOLTIP SIMPLIFICADO PARA MÓVIL === */
+@media (hover: hover) {
+  .nombre[title]:hover::after,
+  .nombre-fijo[title]:hover::after {
+    content: attr(title);
+    position: fixed;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1e293b;
+    color: white;
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    z-index: 100;
+    margin-bottom: 0.5rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    max-width: 90vw;
+  }
+  body.light .nombre[title]:hover::after,
+  body.light .nombre-fijo[title]:hover::after {
+    background: #1e293b;
+    color: white;
+  }
 }
